@@ -8,10 +8,11 @@ import {
   EditOutlined,
   EyeOutlined,
   OrderedListOutlined,
+  ReloadOutlined,
   SearchOutlined,
   UploadOutlined,
 } from '@ant-design/icons';
-import { Button, Form, Input, Modal, Space, Tag, Typography } from 'antd';
+import { Button, Form, Input, Modal, Select, Space, Tag, Typography } from 'antd';
 import {
   AuthDelBtn,
   BaseBizTable,
@@ -150,26 +151,44 @@ export default function FlowProcessList({ catagoryId, catagoryName }: FlowProces
             <Typography.Title level={4} style={{ margin: 0 }}>
               {serviceName}
             </Typography.Title>
-            <Typography.Text type="secondary">当前分类：{catagoryName || '全部分类'} · 管理流程定义、版本与启停状态</Typography.Text>
           </div>
-          <Tag color={catagoryId ? 'blue' : 'default'}>{catagoryId ? '分类范围' : '全部分类'}</Tag>
+          <Tag color={catagoryId ? 'blue' : 'default'}>{catagoryName || '全部分类'}</Tag>
         </div>
         <SearchGrid
           form={form}
           onFinish={setFormValues}
-          defaultCount={1}
-          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' }}
+          defaultCount={3}
+          labelAlign="left"
+          labelCol={{ flex: '72px' }}
+          wrapperCol={{ flex: 'auto' }}
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', alignItems: 'center', columnGap: 16 }}
           btns={
             <>
               <Button type="primary" htmlType="submit" loading={loading} icon={<SearchOutlined />}>
                 查询
               </Button>
-              <Button onClick={() => clearForm(form)}>重置</Button>
+              <Button icon={<ReloadOutlined />} onClick={() => clearForm(form)}>
+                重置
+              </Button>
             </>
           }
         >
-          <Form.Item name="_search" label="搜索">
-            <Input placeholder="请输入搜索内容" allowClear />
+          <Form.Item name="processName" label="流程名称">
+            <Input placeholder="输入流程名称关键字" allowClear />
+          </Form.Item>
+          <Form.Item name="processKey" label="流程 Key">
+            <Input placeholder="输入流程 Key 关键字" allowClear />
+          </Form.Item>
+          <Form.Item name="processState" label="流程状态">
+            <Select
+              placeholder="全部状态"
+              allowClear
+              options={[
+                { label: '启用', value: 1 },
+                { label: '停用', value: 0 },
+                { label: '历史版本', value: 2 },
+              ]}
+            />
           </Form.Item>
         </SearchGrid>
       </header>
