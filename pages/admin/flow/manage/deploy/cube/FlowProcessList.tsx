@@ -1,8 +1,32 @@
-import React, { useEffect } from 'react';
-import { CheckCircleOutlined, CloseCircleOutlined, CopyOutlined, DownloadOutlined, EditOutlined, EyeOutlined, OrderedListOutlined, SearchOutlined, UploadOutlined } from '@ant-design/icons';
-import { Button, Form, Input, Modal, Space, Tag } from 'antd';
-import { AuthDelBtn, BaseBizTable, BaseDrawer, BaseTableUtils, clearForm, FaberTable, FaHref, FaUtils, useDelete, useDeleteByQuery, useExport, useTableQueryParams } from '@fa/ui';
-import { CommonExcelUploadModal } from "@/components";
+import { useEffect } from 'react';
+import {
+  ApartmentOutlined,
+  CheckCircleOutlined,
+  CloseCircleOutlined,
+  CopyOutlined,
+  DownloadOutlined,
+  EditOutlined,
+  EyeOutlined,
+  OrderedListOutlined,
+  SearchOutlined,
+  UploadOutlined,
+} from '@ant-design/icons';
+import { Button, Form, Input, Modal, Space, Tag, Typography } from 'antd';
+import {
+  AuthDelBtn,
+  BaseBizTable,
+  BaseDrawer,
+  BaseTableUtils,
+  clearForm,
+  FaberTable,
+  FaHref,
+  FaUtils,
+  useDelete,
+  useDeleteByQuery,
+  useExport,
+  useTableQueryParams,
+} from '@fa/ui';
+import { CommonExcelUploadModal, SearchGrid } from '@/components';
 import { flowProcessApi as api } from '@/services';
 import { Flow } from '@/types';
 import FlowProcessModal from '../modal/FlowProcessModal';
@@ -14,24 +38,25 @@ const biz = 'flow_process';
 
 interface FlowProcessListProps {
   catagoryId?: number;
+  catagoryName?: string;
 }
 
 /**
  * FLOW-流程定义表格查询
  */
-export default function FlowProcessList({ catagoryId }: FlowProcessListProps) {
+export default function FlowProcessList({ catagoryId, catagoryName }: FlowProcessListProps) {
   const [form] = Form.useForm();
 
   const { queryParams, setFormValues, handleTableChange, setSceneId, setConditionList, setExtraParams, fetchPageList, loading, list, paginationProps } =
-          useTableQueryParams<Flow.FlowProcess>(api.page, { extraParams: {catagoryId} }, serviceName)
+    useTableQueryParams<Flow.FlowProcess>(api.page, { extraParams: { catagoryId } }, serviceName);
 
   // Refresh list when catagoryId changes
   useEffect(() => {
     setExtraParams({ catagoryId });
   }, [catagoryId]);
 
-  const [handleDelete] = useDelete<number>(api.remove, fetchPageList, serviceName)
-  const [exporting, fetchExportExcel] = useExport(api.exportExcel, queryParams)
+  const [handleDelete] = useDelete<number>(api.remove, fetchPageList, serviceName);
+  const [exporting, fetchExportExcel] = useExport(api.exportExcel, queryParams);
   const [_, deleteByQuery] = useDeleteByQuery(api.removeByQuery, queryParams, fetchPageList);
 
   function handleDeactive(id: number) {
@@ -39,12 +64,12 @@ export default function FlowProcessList({ catagoryId }: FlowProcessListProps) {
       title: '停用流程定义',
       content: '确定要停用该流程定义吗？',
       onOk: () => {
-        return api.update(id, {processState: 0}).then((res) => {
+        return api.update(id, { processState: 0 }).then((res) => {
           FaUtils.showResponse(res, '停用流程定义');
           fetchPageList();
-        })
-      }
-    })
+        });
+      },
+    });
   }
 
   function handleActive(id: number) {
@@ -52,12 +77,12 @@ export default function FlowProcessList({ catagoryId }: FlowProcessListProps) {
       title: '启用流程定义',
       content: '确定要启用该流程定义吗？',
       onOk: () => {
-        return api.update(id, {processState: 1}).then((res) => {
+        return api.update(id, { processState: 1 }).then((res) => {
           FaUtils.showResponse(res, '启用流程定义');
           fetchPageList();
-        })
-      }
-    })
+        });
+      },
+    });
   }
 
   /** 生成表格字段List */
@@ -92,11 +117,7 @@ export default function FlowProcessList({ catagoryId }: FlowProcessListProps) {
           <Space>
             <FaHref icon={<OrderedListOutlined />} tooltip="版本管理" />
 
-            <FlowProcessEdit
-              item={r}
-              onSuccess={fetchPageList}
-              triggerDom={<FaHref icon={<EditOutlined />} tooltip='编辑' />}
-            />
+            <FlowProcessEdit item={r} onSuccess={fetchPageList} triggerDom={<FaHref icon={<EditOutlined />} tooltip="编辑" />} />
 
             <FaHref icon={<CopyOutlined />} tooltip="复制" />
 
@@ -105,7 +126,7 @@ export default function FlowProcessList({ catagoryId }: FlowProcessListProps) {
             </BaseDrawer>
 
             {r.processState === 1 && <FaHref icon={<CloseCircleOutlined />} tooltip="停用" color="red" onClick={() => handleDeactive(r.id)} />}
-            {r.processState === 0 && <FaHref icon={<CheckCircleOutlined />} tooltip="启用" color='green' onClick={() => handleActive(r.id)} />}
+            {r.processState === 0 && <FaHref icon={<CheckCircleOutlined />} tooltip="启用" color="green" onClick={() => handleActive(r.id)} />}
 
             <AuthDelBtn handleDelete={() => handleDelete(r.id)} text="" />
           </Space>
@@ -119,43 +140,68 @@ export default function FlowProcessList({ catagoryId }: FlowProcessListProps) {
   }
 
   return (
-    <div className="fa-full-content fa-flex-column fa-bg-white">
-      <div style={{ display: 'flex', alignItems: 'center', position: 'relative', padding: 8 }}>
-        <div className="fa-h3">{serviceName}</div>
-        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
-          <Form form={form} layout="inline" onFinish={setFormValues}>
-            <Form.Item name="_search" label="搜索">
-              <Input placeholder="请输入搜索内容" allowClear />
-            </Form.Item>
-
-            <Space>
-              <Button htmlType="submit" loading={loading} icon={<SearchOutlined />}>查询</Button>
+    <div className="fa-full fa-flex-column fa-islands-content">
+      <header className="fa-islands-toolbar">
+        <div className="fa-islands-heading">
+          <span className="fa-islands-heading-icon">
+            <ApartmentOutlined />
+          </span>
+          <div className="fa-islands-heading-text">
+            <Typography.Title level={4} style={{ margin: 0 }}>
+              {serviceName}
+            </Typography.Title>
+            <Typography.Text type="secondary">当前分类：{catagoryName || '全部分类'} · 管理流程定义、版本与启停状态</Typography.Text>
+          </div>
+          <Tag color={catagoryId ? 'blue' : 'default'}>{catagoryId ? '分类范围' : '全部分类'}</Tag>
+        </div>
+        <SearchGrid
+          form={form}
+          onFinish={setFormValues}
+          defaultCount={1}
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' }}
+          btns={
+            <>
+              <Button type="primary" htmlType="submit" loading={loading} icon={<SearchOutlined />}>
+                查询
+              </Button>
               <Button onClick={() => clearForm(form)}>重置</Button>
+            </>
+          }
+        >
+          <Form.Item name="_search" label="搜索">
+            <Input placeholder="请输入搜索内容" allowClear />
+          </Form.Item>
+        </SearchGrid>
+      </header>
+
+      <section className="fa-islands-table" aria-label="流程定义列表">
+        <BaseBizTable
+          rowKey="id"
+          biz={biz}
+          columns={genColumns()}
+          pagination={paginationProps}
+          loading={loading}
+          dataSource={list}
+          onChange={handleTableChange}
+          refreshList={() => fetchPageList()}
+          batchDelete={(ids) => api.removeBatchByIds(ids)}
+          onSceneChange={(v) => setSceneId(v)}
+          onConditionChange={(cL) => setConditionList(cL)}
+          showDeleteByQuery
+          onDeleteByQuery={deleteByQuery}
+          topBtns={
+            <Space wrap style={{ padding: 8 }}>
               <FlowProcessModal addBtn title={`新增${serviceName}信息`} fetchFinish={fetchPageList} />
-              <Button loading={exporting} icon={<DownloadOutlined />} onClick={fetchExportExcel}>导出</Button>
+              <Button loading={exporting} icon={<DownloadOutlined />} onClick={fetchExportExcel}>
+                导出
+              </Button>
               <CommonExcelUploadModal fetchFinish={fetchPageList} apiDownloadTplExcel={api.exportTplExcel} apiImportExcel={api.importExcel} type={biz}>
                 <Button icon={<UploadOutlined />}>上传</Button>
               </CommonExcelUploadModal>
             </Space>
-          </Form>
-        </div>
-      </div>
-
-      <BaseBizTable
-        rowKey="id"
-        biz={biz}
-        columns={genColumns()}
-        pagination={paginationProps}
-        loading={loading}
-        dataSource={list}
-        onChange={handleTableChange}
-        refreshList={() => fetchPageList()}
-        batchDelete={(ids) => api.removeBatchByIds(ids)}
-        onSceneChange={(v) => setSceneId(v)}
-        onConditionChange={(cL) => setConditionList(cL)}
-        showDeleteByQuery
-        onDeleteByQuery={deleteByQuery}
-      />
+          }
+        />
+      </section>
     </div>
   );
 }

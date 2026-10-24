@@ -1,10 +1,10 @@
 import { flowCatagoryApi, flowProcessApi } from '@/services';
 import { Flow, Flw } from '@/types';
-import { ApartmentOutlined, FormOutlined } from '@ant-design/icons';
+import { ApartmentOutlined, FolderOpenOutlined, FormOutlined } from '@ant-design/icons';
 import { BaseDrawer, BaseTree, Fa, FaFlexRestLayout, FaLazyContainer, FaUtils, useApiLoading } from '@fa/ui';
 import { FaFlowFormCreate, FaWorkFlow } from '@features/fa-flow-pages/components';
 import { Button, Form, Segmented, Space, Splitter } from 'antd';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFlowAuditContext } from '../contexts/FlowAuditContext';
 import {dispatch} from 'use-bus'
 
@@ -15,6 +15,7 @@ export default function FlowAuditStart() {
 
   const [cata, setCata] = useState<Flow.FlowCatagory>();
   const [flows, setFlows] = useState<Flow.FlowProcess[]>([]);
+  const [selectedProcessId, setSelectedProcessId] = useState<number>();
   const [formLoading, setFormLoading] = useState<boolean>(false);
 
   const [tab, setTab] = useState('basic');
@@ -58,26 +59,38 @@ export default function FlowAuditStart() {
   const loading = useApiLoading([flowProcessApi.getUrl('start')]);
   return (
     <div className='fa-full-content'>
-      <Splitter>
+      <Splitter className="fa-islands-layout">
         {/* 左侧面板 */}
-        <Splitter.Panel defaultSize={300} min={240} max="50%" collapsible>
-          <div className="fa-full fa-flex-column fa-relative fa-pr12">
+        <Splitter.Panel defaultSize={260} min={240} max="50%" collapsible>
+          <aside className="fa-islands-sidebar flow-audit-category" aria-label="流程分类">
+            <button
+              type="button"
+              className="flow-audit-category-title"
+              title="显示全部分类"
+              aria-pressed={!cata}
+              onClick={() => setCata(undefined)}
+            >
+              <FolderOpenOutlined />
+              <span>流程分类</span>
+            </button>
             <BaseTree
               // showRoot
               rootName="全部"
               onSelect={onTreeSelect}
+              selectedKeys={cata ? [cata.id] : []}
               // 自定义配置
               serviceName="分类"
               serviceApi={flowCatagoryApi}
               defaultExpandAll
               showTopAddBtn={false}
             />
-          </div>
+          </aside>
         </Splitter.Panel>
 
         {/* 右侧面板 */}
         <Splitter.Panel>
-          <div className="fa-flex-column fa-full fa-relative fa-pl12">
+          <div className="fa-flex-column fa-full fa-islands-main">
+            <section className="fa-full fa-islands-panel fa-p12 fa-scroll-auto-y" aria-label="可发起的流程">
             <div className='fa-gap12' style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', width: '100%' }}>
               {flows.map(flow => {
                 const processModel:Flw.ProcessModel = JSON.parse(flow.modelContent);
@@ -87,10 +100,16 @@ export default function FlowAuditStart() {
                   <div key={flow.id}>
                     <BaseDrawer
                       triggerDom={(
-                        <div className='fa-card fa-hover' style={{ width: '100%', height: 100, padding: 12 }}>
-                          <div className='fa-h3'>{flow.processName}</div>
-                          <div className='fa-text-small fa-text-light100'>{flow.remark}</div>
-                        </div>
+                        <button
+                          type="button"
+                          className="fa-card fa-hover flow-audit-process-card"
+                          style={{ width: '100%', height: 100, padding: 12 }}
+                          aria-pressed={selectedProcessId === flow.id}
+                          onClick={() => setSelectedProcessId(flow.id)}
+                        >
+                          <span className='fa-h3'>{flow.processName}</span>
+                          <span className='fa-text-small fa-text-light100'>{flow.remark}</span>
+                        </button>
                       )}
                       size={1000}
                       push={false}
@@ -139,6 +158,7 @@ export default function FlowAuditStart() {
                 )
               })}
             </div>
+            </section>
           </div>
         </Splitter.Panel>
       </Splitter>

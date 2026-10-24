@@ -1,0 +1,99 @@
+.flow-audit-page {
+  .flow-audit-toolbar {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 16px;
+  }
+
+  .flow-audit-heading {
+    flex: none;
+    gap: 8px;
+    white-space: nowrap;
+
+    .fa-islands-heading-icon {
+      width: 30px;
+      height: 30px;
+      font-size: 17px;
+      border-radius: 8px;
+    }
+  }
+
+  .flow-audit-tabs {
+    flex: 1;
+    min-width: 0;
+
+    > .ant-segmented { min-width: max-content; }
+  }
+
+  .flow-audit-category { position: relative; }
+
+  .flow-audit-category-title {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    z-index: 1;
+    display: inline-flex;
+    max-width: calc(100% - 96px);
+    height: 30px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 6px;
+    color: var(--fa-text-color);
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+
+    .anticon { color: var(--primary-color); }
+
+    &:hover,
+    &[aria-pressed='true'] {
+      color: var(--primary-color);
+      background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  }
+}
+
+[data-theme='dark'] .flow-audit-page .fa-card.fa-hover {
+  --fa-box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.35), 0 6px 16px -8px rgba(0, 0, 0, 0.25);
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--primary-color) 35%, var(--fa-border-color));
+    background-color: color-mix(in srgb, var(--primary-color) 4%, var(--fa-bg-color));
+  }
+}
+
+[data-theme='light'] .flow-audit-page .flow-audit-process-card {
+  border-color: color-mix(in srgb, var(--fa-text-color) 14%, var(--fa-border-color));
+}
+
+.flow-audit-page .fa-card.fa-hover.flow-audit-process-card {
+  color: var(--fa-text-color);
+  font: inherit;
+  text-align: left;
+
+  > span { display: block; }
+
+  &:hover,
+  &:focus-visible,
+  &[aria-pressed='true'] {
+    border-color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--primary-color) 4%, var(--fa-bg-color));
+    box-shadow: inset 0 0 0 1px var(--primary-color), var(--fa-box-shadow);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+}

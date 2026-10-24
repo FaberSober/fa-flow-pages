@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { FaFlexRestLayout, FaLazyContainer, Fa } from '@fa/ui';
-import { Segmented } from 'antd';
+import { Segmented, Typography } from 'antd';
 import { AuditOutlined, BookOutlined, CarryOutOutlined, ContainerOutlined, SendOutlined, SettingOutlined } from '@ant-design/icons';
 import useBus from "use-bus";
 import { flowTaskApi } from '@features/fa-flow-pages/services';
@@ -12,6 +12,7 @@ import FlowMyApplications from './cube/FlowMyApplications';
 import FlowMyReceived from './cube/FlowMyReceived';
 import FlowPendingClaim from './cube/FlowPendingClaim';
 import FlowMyApproved from './cube/FlowMyApproved';
+import './FlowAudit.scss';
 
 
 export default function FlowAudit() {
@@ -53,8 +54,13 @@ export default function FlowAudit() {
 
   return (
     <FlowAuditProvider onRefreshCount={handleRefreshCount}>
-      <div className='fa-full-content-p12 fa-flex-column'>
-        <div className='fa-mb12'>
+      <div className='fa-full-content-p12 fa-flex-column fa-islands-content flow-audit-page'>
+        <header className="fa-islands-toolbar flow-audit-toolbar">
+          <div className="fa-islands-heading flow-audit-heading">
+            <span className="fa-islands-heading-icon"><AuditOutlined /></span>
+            <Typography.Title level={5} style={{ margin: 0 }}>流程审批</Typography.Title>
+          </div>
+          <div className="fa-scroll-auto-x flow-audit-tabs">
           <Segmented
             options={[
               { label: '发起流程', value: 'start', icon: <SettingOutlined /> },
@@ -87,7 +93,8 @@ export default function FlowAudit() {
             value={tab}
             onChange={setTab}
           />
-        </div>
+          </div>
+        </header>
 
         <FaFlexRestLayout>
           <FaLazyContainer showCond={tab === 'start'}>

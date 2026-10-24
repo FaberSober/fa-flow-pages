@@ -34,10 +34,10 @@ export default function FlowMyReceived() {
 
   return (
     <div className='fa-full-content'>
-      <Splitter>
+      <Splitter className="fa-islands-layout">
         {/* 左侧面板 - 我收到的任务列表 */}
         <Splitter.Panel defaultSize={300} min={240} max="50%" collapsible>
-          <div className="fa-full fa-flex-column fa-relative">
+          <aside className="fa-islands-sidebar fa-flex-column fa-relative fa-p12" aria-label="收到的任务列表">
             <FaApiScrollList
               ref={scrollListRef}
               apiPage={flowTaskApi.pageMyReceived}
@@ -78,20 +78,21 @@ export default function FlowMyReceived() {
                   </Form.Item>
                 </div>
               )}
-              formStyle={{ marginRight: 12 }}
               bodyStyle={{ scrollbarGutter: 'stable' }}
             />
-          </div>
+          </aside>
         </Splitter.Panel>
 
         {/* 右侧面板 - 任务详情处理 */}
         <Splitter.Panel>
-          <div className="fa-flex-column fa-full fa-relative">
+          <div className="fa-flex-column fa-full fa-islands-main">
+            <section className="fa-full fa-islands-panel fa-relative fa-scroll-hidden" aria-label="收到的任务详情">
             {task && (
               <div>
                 <FlowInstanceView instanceId={task.instanceId} taskId={task.taskId} onSuccess={() => refresh()} />
               </div>
             )}
+            </section>
           </div>
         </Splitter.Panel>
       </Splitter>

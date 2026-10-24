@@ -1,9 +1,9 @@
-import { BaseTree } from "@fa/ui";
-import { flowCatagoryApi } from "@features/fa-flow-pages/services";
-import { Flow } from "@features/fa-flow-pages/types";
-import { Splitter } from "antd";
-import { useState } from "react";
-import FlwHisInstanceList from "./cube/FlwHisInstanceList";
+import { BaseTree } from '@fa/ui';
+import { flowCatagoryApi } from '@features/fa-flow-pages/services';
+import { Flow } from '@features/fa-flow-pages/types';
+import { Splitter } from 'antd';
+import { useState } from 'react';
+import FlwHisInstanceList from './cube/FlwHisInstanceList';
 
 /**
  * @author xu.pengfei
@@ -18,23 +18,25 @@ export default function FlowMonitorInstancePage() {
 
   return (
     <div className="fa-full-content-p12">
-      <Splitter>
+      <Splitter className="fa-islands-layout">
         {/* 左侧面板 */}
-        <Splitter.Panel defaultSize={300} min={240} max="50%" collapsible>
-          <BaseTree
-            // showRoot
-            rootName="全部"
-            onSelect={onTreeSelect}
-            // 自定义配置
-            serviceName="分类"
-            serviceApi={flowCatagoryApi}
-            showTopAddBtn={false}
-          />
+        <Splitter.Panel defaultSize={260} min={240} max="50%" collapsible>
+          <aside className="fa-islands-sidebar" aria-label="流程分类导航">
+            <BaseTree
+              // showRoot
+              rootName="全部"
+              onSelect={onTreeSelect}
+              // 自定义配置
+              serviceName="分类"
+              serviceApi={flowCatagoryApi}
+              showTopAddBtn={false}
+            />
+          </aside>
         </Splitter.Panel>
 
         {/* 右侧面板 */}
         <Splitter.Panel>
-          <div className="fa-flex-column fa-full fa-relative">
+          <div className="fa-flex-column fa-full fa-islands-main">
             <FlwHisInstanceList />
           </div>
         </Splitter.Panel>
