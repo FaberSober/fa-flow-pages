@@ -1,4 +1,4 @@
-import { SearchGrid } from '@features/fa-admin-pages/components';
+import { FaIconDisplay, SearchGrid } from '@features/fa-admin-pages/components';
 import { SearchOutlined } from '@ant-design/icons';
 import { AuthDelBtn, BaseBizTable, BaseTableUtils, clearForm, CompactSystemList, ExportExcelButton, type FaberTable, TableActionButton, useDelete, useDeleteByQuery, useTableQueryParams } from '@fa/ui';
 import { Button, Form, Input, Space } from 'antd';
@@ -33,13 +33,17 @@ export default function FlowFormList() {
         ...BaseTableUtils.genEllipsisSorterColumn('所属分类', 'catagoryId', 150, sorter),
         render: (_, record) => record.catagoryName || '未分类',
       },
-      BaseTableUtils.genEllipsisSorterColumn('表单名称', 'name', 240, sorter),
+      {
+        ...BaseTableUtils.genEllipsisSorterColumn('表单名称', 'name', 240, sorter),
+        render: (_, record) => record.icon
+          ? <Space size={6}><FaIconDisplay value={record.icon} />{record.name}</Space>
+          : record.name,
+      },
       BaseTableUtils.genEnumSorterColumn('状态', 'status', 100, sorter, dicts),
       ...BaseTableUtils.genUpdateColumns(sorter),
       BaseTableUtils.genEllipsisSorterColumn('编码', 'no', 120, sorter),
       BaseTableUtils.genEnumSorterColumn('表单类型', 'type', 100, sorter, dicts),
       BaseTableUtils.genSimpleSorterColumn('排序', 'sort', 100, sorter),
-      BaseTableUtils.genEllipsisSorterColumn('图标', 'icon', 100, sorter),
       BaseTableUtils.genEllipsisSorterColumn('表名', 'tableName', 150, sorter),
       BaseTableUtils.genEllipsisSorterColumn('备注', 'remark', 200, sorter),
       ...BaseTableUtils.genCtrColumns(sorter),

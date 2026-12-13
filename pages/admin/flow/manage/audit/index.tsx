@@ -54,12 +54,9 @@ export default function FlowAudit() {
 
   return (
     <FlowAuditProvider onRefreshCount={handleRefreshCount}>
-      <div className='fa-full-content-p12 fa-flex-column fa-islands-content flow-audit-page'>
-        <header className="fa-islands-toolbar flow-audit-toolbar">
-          <div className="fa-islands-heading flow-audit-heading">
-            <span className="fa-islands-heading-icon"><AuditOutlined /></span>
-            <Typography.Title level={5} style={{ margin: 0 }}>流程审批</Typography.Title>
-          </div>
+      <div className="fa-full-content fa-flex-column flow-audit-page">
+        <header className="flow-audit-toolbar">
+          <Typography.Title level={5} className="flow-audit-heading">流程中心</Typography.Title>
           <div className="fa-scroll-auto-x flow-audit-tabs">
           <Segmented
             options={[

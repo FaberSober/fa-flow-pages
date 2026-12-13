@@ -1,7 +1,8 @@
 import { flowCatagoryApi, flowProcessApi } from '@/services';
 import { Flow, Flw } from '@/types';
-import { ApartmentOutlined, FolderOpenOutlined, FormOutlined } from '@ant-design/icons';
-import { BaseDrawer, BaseTree, Fa, FaFlexRestLayout, FaLazyContainer, FaUtils, useApiLoading } from '@fa/ui';
+import { ApartmentOutlined, AppstoreOutlined, FolderOutlined, FormOutlined } from '@ant-design/icons';
+import { BaseDrawer, Fa, FaFlexRestLayout, FaLazyContainer, FaUtils, useApiLoading } from '@fa/ui';
+import { FaIconDisplay, FolderTree, useTreeData } from '@features/fa-admin-pages/components';
 import { FaFlowFormCreate, FaWorkFlow } from '@features/fa-flow-pages/components';
 import { Button, Form, Segmented, Space, Splitter } from 'antd';
 import { useEffect, useState } from 'react';
@@ -13,29 +14,25 @@ export default function FlowAuditStart() {
   const { refreshCount } = useFlowAuditContext();
   const [form] = Form.useForm();
 
-  const [cata, setCata] = useState<Flow.FlowCatagory>();
+  const categoryTree = useTreeData(flowCatagoryApi);
+  const [categoryId, setCategoryId] = useState<number>();
   const [flows, setFlows] = useState<Flow.FlowProcess[]>([]);
   const [selectedProcessId, setSelectedProcessId] = useState<number>();
   const [formLoading, setFormLoading] = useState<boolean>(false);
 
   const [tab, setTab] = useState('basic');
 
-  function onTreeSelect(keys: any[], event: any) {
-    setCata(keys.length > 0 ? event.node.sourceData : undefined);
-  }
-
   useEffect(() => {
-    getFlows();
-  }, [cata]);
-
-  function getFlows() {
+    let active = true;
+    setFlows([]);
     flowProcessApi.list({
-      query: { catagoryId: cata?.id, processState: 1 },
+      query: { catagoryId: categoryId, processState: 1 },
       sorter: 'sort ASC',
     }).then(res => {
-      setFlows(res.data);
-    })
-  }
+      if (active) setFlows(res.data);
+    });
+    return () => { active = false; };
+  }, [categoryId]);
 
   function handleStart() {
     form.submit();
@@ -62,27 +59,20 @@ export default function FlowAuditStart() {
       <Splitter className="fa-islands-layout">
         {/* 左侧面板 */}
         <Splitter.Panel defaultSize={260} min={240} max="50%" collapsible>
-          <aside className="fa-islands-sidebar flow-audit-category" aria-label="流程分类">
-            <button
-              type="button"
-              className="flow-audit-category-title"
-              title="显示全部分类"
-              aria-pressed={!cata}
-              onClick={() => setCata(undefined)}
-            >
-              <FolderOpenOutlined />
-              <span>流程分类</span>
-            </button>
-            <BaseTree
-              // showRoot
-              rootName="全部"
-              onSelect={onTreeSelect}
-              selectedKeys={cata ? [cata.id] : []}
-              // 自定义配置
-              serviceName="分类"
-              serviceApi={flowCatagoryApi}
-              defaultExpandAll
-              showTopAddBtn={false}
+          <aside className="fa-islands-sidebar" aria-label="流程分类">
+            <FolderTree
+              title={
+                <Space size={6}>
+                  <FolderOutlined style={{ color: 'var(--primary-color)' }} />
+                  <span>流程分类</span>
+                </Space>
+              }
+              tree={categoryTree}
+              value={categoryId}
+              onChange={setCategoryId}
+              pinned={[{ value: undefined, label: '全部流程', icon: <AppstoreOutlined /> }]}
+              showTreeControls
+              readOnly
             />
           </aside>
         </Splitter.Panel>
@@ -107,7 +97,10 @@ export default function FlowAuditStart() {
                           aria-pressed={selectedProcessId === flow.id}
                           onClick={() => setSelectedProcessId(flow.id)}
                         >
-                          <span className='fa-h3'>{flow.processName}</span>
+                          <span className="fa-h3">
+                            {flow.processIcon && <><FaIconDisplay value={flow.processIcon} size={18} />{' '}</>}
+                            {flow.processName}
+                          </span>
                           <span className='fa-text-small fa-text-light100'>{flow.remark}</span>
                         </button>
                       )}

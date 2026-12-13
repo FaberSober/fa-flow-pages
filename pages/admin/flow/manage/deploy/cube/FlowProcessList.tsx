@@ -1,3 +1,4 @@
+import { FaIconDisplay } from '@features/fa-admin-pages/components';
 import { useEffect } from 'react';
 import {
   ReloadOutlined,
@@ -86,8 +87,12 @@ export default function FlowProcessList({ catagoryId, catagoryName }: FlowProces
       BaseTableUtils.genIdColumn('ID', 'id', 70, sorter),
       BaseTableUtils.genSimpleSorterColumn('流程分类', 'catagoryId', 100, sorter),
       BaseTableUtils.genEllipsisSorterColumn('流程 Key', 'processKey', 200, sorter),
-      BaseTableUtils.genEllipsisSorterColumn('流程名称', 'processName', 150, sorter),
-      // BaseTableUtils.genSimpleSorterColumn('图标', 'processIcon', 100, sorter),
+      {
+        ...BaseTableUtils.genEllipsisSorterColumn('流程名称', 'processName', 150, sorter),
+        render: (_, record) => record.processIcon
+          ? <Space size={6}><FaIconDisplay value={record.processIcon} />{record.processName}</Space>
+          : record.processName,
+      },
       // BaseTableUtils.genSimpleSorterColumn('类型', 'processType', 100, sorter),
       {
         ...BaseTableUtils.genSimpleSorterColumn('流程版本', 'processVersion', 100, sorter),

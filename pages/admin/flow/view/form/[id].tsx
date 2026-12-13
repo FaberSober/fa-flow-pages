@@ -1,7 +1,7 @@
 import { flowFormApi } from '@/services';
 import { Flow } from '@/types';
 import { PageLoading } from '@fa/ui';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import FlowFormDataTable from '../../manage/form/cube/data/FlowFormDataTable';
 import FormSimpleTable from './simpleTable/FormSimpleTable';
@@ -28,12 +28,7 @@ export default function FlowFormViewPage() {
 
   if (flowForm === undefined) return <PageLoading />
 
-  return (
-    <div className='fa-full-content-p12'>
-      {/* 流程类型表格 */}
-      {flowForm.flowProcessId && <FlowFormDataTable flowForm={flowForm} />}
-      {/* 普通类型表格 */}
-      {!flowForm.flowProcessId && <FormSimpleTable flowForm={flowForm} />}
-    </div>
-  )
+  return flowForm.flowProcessId
+    ? <FlowFormDataTable flowForm={flowForm} />
+    : <FormSimpleTable flowForm={flowForm} />;
 }

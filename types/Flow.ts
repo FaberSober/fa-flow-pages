@@ -1,3 +1,4 @@
+import type { FaIconValue } from '@features/fa-admin-pages/components/icons/FaIconDisplay';
 import { Fa } from '@fa/ui';
 import FlwEnums from './FlwEnums';
 import FlowEnums from './FlowEnums';
@@ -31,7 +32,7 @@ namespace Flow {
     /** 名称 */
     processName: string;
     /** 图标 */
-    processIcon: string;
+    processIcon?: FaIconValue | null;
     /** 类型 */
     processType: string;
     /** 流程版本，默认 1 */
@@ -377,7 +378,7 @@ namespace Flow {
     /** 排序ID */
     sort: number;
     /** 图标 */
-    icon: string;
+    icon?: FaIconValue | null;
     /** 表名 */
     tableName: string;
     /** 备注 */

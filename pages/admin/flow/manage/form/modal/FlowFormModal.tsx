@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { FaIconPicker } from '@features/fa-admin-pages/components';
+import { cloneElement, isValidElement, useEffect, useState } from 'react';
 import { get } from 'lodash';
 import { Alert, Button, Form, Input, InputNumber, Space, Spin, Tag } from 'antd';
 import { EditOutlined, PlusOutlined } from "@ant-design/icons";
@@ -94,11 +95,9 @@ export default function FlowFormModal({ children, title, record, fetchFinish, ad
 
   return (
     <span>
-      <span onClick={showModal}>
-        {children}
-        {addBtn && <Button icon={<PlusOutlined />} type="primary">新增</Button>}
-        {editBtn && <FaHref icon={<EditOutlined />} text="编辑" />}
-      </span>
+      {isValidElement<{ onClick?: () => void }>(children) && cloneElement(children, { onClick: showModal })}
+      {addBtn && <Button onClick={showModal} icon={<PlusOutlined />} type="primary">新增</Button>}
+      {editBtn && <FaHref onClick={showModal} icon={<EditOutlined />} text="编辑" />}
       <DragModal
         title={title}
         open={open}
@@ -128,7 +127,7 @@ export default function FlowFormModal({ children, title, record, fetchFinish, ad
             <InputNumber placeholder="请输入排序" />
           </Form.Item>
           <Form.Item name="icon" label="图标" rules={[{ required: false }]}>
-            <Input placeholder="请输入图标" />
+            <FaIconPicker />
           </Form.Item>
           {/* <Form.Item name="tableName" label="表名" rules={[{ required: true }]}>
             <Input placeholder="请输入表名" />

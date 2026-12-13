@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import { FaIconPicker } from '@features/fa-admin-pages/components';
+import { useEffect, useState } from 'react';
 import { Form, Input, InputNumber, Select, FormInstance } from 'antd';
 import { DictEnumApiSelector, FaUtils } from '@fa/ui';
 import { FlowCatagoryCascader, FlowFormSelect } from "@features/fa-flow-pages/components";
@@ -48,7 +49,7 @@ export default function FlowProcessForm({ form, initialValues, onFinish, onValue
         <Input placeholder="请输入名称" />
       </Form.Item>
       <Form.Item name="processIcon" label="图标" rules={[{ required: false }]}>
-        <Input placeholder="请输入图标" />
+        <FaIconPicker disabled={readOnly} />
       </Form.Item>
       <Form.Item name="processType" label="类型" rules={[{ required: false }]}>
         <Input placeholder="请输入类型" />

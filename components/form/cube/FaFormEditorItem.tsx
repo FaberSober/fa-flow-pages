@@ -25,7 +25,7 @@ import { getTextAreaRows, getTextInputProps } from '../textProperties';
 import { toBooleanFormValue } from '../booleanValues';
 import { toTemporalValue } from '../temporalValues';
 import { getNumberInputProps } from '../numberProperties';
-import { getFormItemAuth } from '../utils';
+import { getFormItemAuth, getFormItemRules } from '../utils';
 import FaFormItemDecoAlert from './item/FaFormItemDecoAlert';
 import FaFormItemDecoHr from './item/FaFormItemDecoHr';
 import FaFormItemDecoHref from './item/FaFormItemDecoHref';
@@ -63,7 +63,7 @@ export default function FaFormEditorItem({ formItem, flowNode, disabled, showMod
     ? toTemporalValue(formItem.type, formItem.initialValue)
     : ['switch', 'checkbox'].includes(formItem.type) ? toBooleanFormValue(formItem.initialValue) : formItem.initialValue;
   const rules = editable
-    ? [...(formItem.rules || []).map(({ required: _required, ...rule }) => rule), { required }]
+    ? getFormItemRules(formItem.rules, required)
     : undefined;
 
   if (!viewable) {

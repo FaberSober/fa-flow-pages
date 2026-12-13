@@ -1,22 +1,22 @@
 .flow-audit-page {
+  overflow: hidden;
+  background: var(--fa-bg-color);
+
   .flow-audit-toolbar {
-    flex-direction: row;
+    display: flex;
+    flex: none;
     align-items: center;
-    gap: 20px;
-    padding: 10px 16px;
+    gap: 12px;
+    min-height: var(--fa-query-area-height);
+    padding: 4px 12px;
+    border-bottom: 1px solid var(--fa-border-color);
+    background: var(--fa-bg-list-controls);
   }
 
-  .flow-audit-heading {
+  h5.flow-audit-heading {
     flex: none;
-    gap: 8px;
+    margin: 0;
     white-space: nowrap;
-
-    .fa-islands-heading-icon {
-      width: 30px;
-      height: 30px;
-      font-size: 17px;
-      border-radius: 8px;
-    }
   }
 
   .flow-audit-tabs {
@@ -26,41 +26,15 @@
     > .ant-segmented { min-width: max-content; }
   }
 
-  .flow-audit-category { position: relative; }
-
-  .flow-audit-category-title {
-    position: absolute;
-    top: 8px;
-    left: 12px;
-    z-index: 1;
-    display: inline-flex;
-    max-width: calc(100% - 96px);
-    height: 30px;
-    align-items: center;
-    gap: 7px;
-    padding: 0 6px;
-    border: 0;
-    border-radius: 6px;
-    color: var(--fa-text-color);
-    background: transparent;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-
-    .anticon { color: var(--primary-color); }
-
-    &:hover,
-    &[aria-pressed='true'] {
-      color: var(--primary-color);
-      background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  .fa-islands-layout > .ant-splitter-panel {
+    > .fa-islands-sidebar,
+    > .fa-islands-main > .fa-islands-panel {
+      border: 0;
+      border-radius: 0;
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--primary-color);
-      outline-offset: 2px;
-    }
+    > .fa-islands-sidebar { margin-inline-end: 0; }
+    > .fa-islands-main { padding-inline-start: 0; }
   }
 }
 

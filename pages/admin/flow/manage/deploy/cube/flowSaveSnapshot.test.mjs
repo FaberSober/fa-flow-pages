@@ -28,3 +28,11 @@ test('edits while saving remain dirty against the successful request snapshot', 
   assert.notEqual(flowSaveSnapshot(current), baseline);
   assert.equal(requested.processName, '提交值');
 });
+
+test('流程图标参与变更检测，保存时保留对象和显式清空值', () => {
+  const processIcon = { type: 'builtin', value: 'mdi:home', color: '#4096FF' };
+  const saved = { id: 1, processIcon };
+  assert.deepEqual(flowSavePayload(saved).processIcon, processIcon);
+  assert.notEqual(flowSaveSnapshot(saved), flowSaveSnapshot({ id: 1, processIcon: null }));
+  assert.equal(flowSavePayload({ id: 1, processIcon: null }).processIcon, null);
+});

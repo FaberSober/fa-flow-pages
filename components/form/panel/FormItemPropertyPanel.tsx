@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFaFormStore } from '../stores/useFaFormStore';
-import { findParentFormItem } from '../utils';
+import { findParentFormItem, getFormItemRules } from '../utils';
 import { cloneDeep, isNil } from 'lodash';
 import { Button, Empty, Form, Input, InputNumber, Select, Space, Switch, Tag } from 'antd';
 import { toBooleanFormValue } from '../booleanValues';
@@ -136,7 +136,7 @@ export default function FormItemPropertyPanel() {
           // 1. 用户交互修改 → onValuesChange 自动同步 store
           onValuesChange={(cv, av) => {
             const { required, ...values } = cloneDeep(av);
-            const avCopy = { ...values, rules: [...(selectedFormItem.rules || []).map(({ required: _required, ...rule }) => rule), { required: Boolean(required) }] };
+            const avCopy = { ...values, rules: getFormItemRules(selectedFormItem.rules, Boolean(required)) };
             if ('tableName' in cv) { avCopy.name = undefined; form.setFieldsValue({ name: undefined }); }
             // update label from name
             if ((!av.label || av.label.startsWith('新组件')) && cv.name) {

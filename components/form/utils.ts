@@ -1,5 +1,13 @@
 import { Flow, Flw } from '@/types';
 
+export function getFormItemRules(rules: Flow.FlowFormItem['rules'], required: boolean) {
+  const validationRules = (rules ?? [])
+    .map(({ required: _required, ...rule }) => rule)
+    .filter((rule) => Object.keys(rule).length > 0);
+
+  return [...validationRules, { required }];
+}
+
 export function getFormItemAuth(
   flowNode: Flw.Node | undefined,
   formItemId: string,
