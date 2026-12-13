@@ -7,10 +7,7 @@ import './index.scss';
 import NodeWrap from './NodeWrap';
 import { WorkFlowHistoryButtons, WorkFlowHistoryScope } from './WorkFlowHistory';
 import { useWorkFlowStore, WorkFlowProvider } from './stores/useWorkFlowStore';
-import { BaseDrawer, ThemeLayoutContext } from "@fa/ui";
-import JsonView from '@uiw/react-json-view';
-import { lightTheme } from '@uiw/react-json-view/light';
-import { darkTheme } from '@uiw/react-json-view/dark';
+import { BaseDrawer, FaJsonView, ThemeLayoutContext } from "@fa/ui";
 import { getFlowMinimapShapes } from './utils/flowMinimap';
 import type { ProcessModelIssue } from './modelValidation';
 import FlowNavigationPanel from './FlowNavigationPanel';
@@ -116,12 +113,8 @@ function WorkFlowContent({ flowProcess, processModel, onChange, renderNodes, sho
         toolbar={(
           <Space>
             <WorkFlowHistoryButtons />
-            <BaseDrawer triggerDom={<Button>查看JSON</Button>} title="流程配置JSON" size={600} forceRender>
-              <JsonView
-                value={model}
-                style={themeDark ? darkTheme : lightTheme}
-                collapsed={3}
-              />
+            <BaseDrawer triggerDom={<Button>查看JSON</Button>} title="流程配置JSON" size={600}>
+              <FaJsonView data={model} defaultExpandDepth={3} maxHeight={600} />
             </BaseDrawer>
           </Space>
         )}

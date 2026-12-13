@@ -1,7 +1,5 @@
 import { Flow } from '@/types';
-import { BaseDrawer, FaFlexRestLayout } from '@fa/ui';
-import JsonView from '@uiw/react-json-view';
-import { lightTheme } from '@uiw/react-json-view/light';
+import { BaseDrawer, FaJsonView, FaFlexRestLayout } from '@fa/ui';
 import { Button, Form, Popconfirm, Space, Tabs } from 'antd';
 import { useEffect } from 'react';
 import "react-grid-layout/css/styles.css";
@@ -87,12 +85,8 @@ export default function FaFormEditor({ flowForm, config:outConfig, onChange, onC
               <FaFormShowModal title="预览表单" config={config}>
                 <Button size="small">预览</Button>
               </FaFormShowModal>
-              <BaseDrawer triggerDom={<Button size="small">查看JSON</Button>} title="表单配置 JSON" size={600} forceRender push={false}>
-                <JsonView
-                  value={config}
-                  style={lightTheme}
-                  collapsed={3}
-                />
+              <BaseDrawer triggerDom={<Button size="small">查看JSON</Button>} title="表单配置 JSON" size={600} push={false}>
+                <FaJsonView data={config} defaultExpandDepth={3} maxHeight={600} />
               </BaseDrawer>
               <Popconfirm title="确定要清空表单吗？" onConfirm={() => clearConfig()}>
                 <Button size="small" danger>清空</Button>
