@@ -1,6 +1,6 @@
 import { flowFormApi } from '@/services';
-import { ApartmentOutlined, CalculatorOutlined, DatabaseOutlined, FormOutlined, OrderedListOutlined } from '@ant-design/icons';
-import { Fa, FaFlexRestLayout, FaFullContentModal, FaHref, FaUtils } from '@fa/ui';
+import { ApartmentOutlined, DatabaseOutlined, FormOutlined, OrderedListOutlined } from '@ant-design/icons';
+import { Fa, FaFlexRestLayout, FaFullContentModal, FaUtils, TableActionButton } from '@fa/ui';
 import { FaFormEditor } from '@features/fa-flow-pages/components';
 import { Button, Modal, Segmented, Space, Spin, message } from 'antd';
 import { cloneDeep, isEqual } from 'lodash';
@@ -120,7 +120,7 @@ export default function FlowFormConfigDrawer({ itemId, refresh }: FlowFormConfig
     <FaFullContentModal
       displayMode="fullscreen"
       title="配置表单"
-      triggerDom={<FaHref text="配置" icon={<CalculatorOutlined />} />}
+      triggerDom={<TableActionButton>配置</TableActionButton>}
       open={open}
       onOpenChange={(nextOpen) => {
         if (nextOpen) handleOpen();

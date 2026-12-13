@@ -1,7 +1,8 @@
-import { BaseTree } from '@fa/ui';
+import { AppstoreOutlined, FolderOutlined } from '@ant-design/icons';
+import { FolderTree, useTreeData } from '@features/fa-admin-pages/components';
 import { flowCatagoryApi } from '@features/fa-flow-pages/services';
-import { Flow } from '@features/fa-flow-pages/types';
-import { Splitter } from 'antd';
+import type { Flow } from '@features/fa-flow-pages/types';
+import { Space, Splitter } from 'antd';
 import { useState } from 'react';
 import FlowProcessList from './cube/FlowProcessList';
 import FlowCatagoryModal from './modal/FlowCatagoryModal';
@@ -11,43 +12,52 @@ import FlowCatagoryModal from './modal/FlowCatagoryModal';
  * @date 2025/8/22 16:43
  */
 export default function FlowDeployPage() {
-  const [viewRecord, setViewRecord] = useState<Flow.FlowCatagory>();
-
-  function onTreeSelect(keys: any[], event: any) {
-    setViewRecord(keys.length > 0 ? event.node.sourceData : undefined);
-  }
-
-  function onAfterDelItem() {
-    setViewRecord(undefined);
-  }
+  const categoryTree = useTreeData(flowCatagoryApi);
+  const [categoryId, setCategoryId] = useState<number>();
+  const [editor, setEditor] = useState<{ parentId: number; record?: Flow.FlowCatagory }>();
+  const categoryName = categoryTree.list.find((category) => category.id === categoryId)?.name;
 
   return (
-    <div className="fa-full-content-p12">
-      <Splitter className="fa-islands-layout">
+    <div className="fa-full-content" style={{ overflow: 'hidden' }}>
+      <Splitter className="fa-full">
         {/* 左侧面板 */}
-        <Splitter.Panel defaultSize={260} min={240} max="50%" collapsible>
-          <aside className="fa-islands-sidebar" aria-label="流程分类导航">
-            <BaseTree
-              // showRoot
-              rootName="全部"
-              showOprBtn
-              onSelect={onTreeSelect}
-              onAfterDelItem={onAfterDelItem}
-              // 自定义配置
-              serviceName="分类"
-              ServiceModal={FlowCatagoryModal}
-              serviceApi={flowCatagoryApi}
+        <Splitter.Panel defaultSize={268} min={220} max="50%" collapsible style={{ overflow: 'hidden' }}>
+          <aside className="fa-full" aria-label="流程分类导航">
+            <FolderTree
+              title={
+                <Space size={6}>
+                  <FolderOutlined style={{ color: 'var(--primary-color)' }} />
+                  <span>流程分类</span>
+                </Space>
+              }
+              tree={categoryTree}
+              value={categoryId}
+              onChange={setCategoryId}
+              pinned={[{ value: undefined, label: '全部流程', icon: <AppstoreOutlined /> }]}
+              itemLabel="分类"
+              onCreate={(parentId) => setEditor({ parentId })}
+              onEdit={(record) => setEditor({ parentId: record.parentId, record })}
+              onRemoved={() => setCategoryId(undefined)}
             />
           </aside>
         </Splitter.Panel>
 
         {/* 右侧面板 */}
-        <Splitter.Panel>
-          <div className="fa-flex-column fa-full fa-islands-main">
-            <FlowProcessList catagoryId={viewRecord?.id} catagoryName={viewRecord?.name} />
-          </div>
+        <Splitter.Panel style={{ overflow: 'hidden' }}>
+          <FlowProcessList catagoryId={categoryId} catagoryName={categoryName} />
         </Splitter.Panel>
       </Splitter>
+      <FlowCatagoryModal
+        title={editor?.record ? '编辑分类' : '新增分类'}
+        open={Boolean(editor)}
+        parentId={editor?.parentId}
+        record={editor?.record}
+        onCancel={() => setEditor(undefined)}
+        fetchFinish={() => {
+          setEditor(undefined);
+          void categoryTree.reload();
+        }}
+      />
     </div>
   );
 }

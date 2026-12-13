@@ -1,6 +1,7 @@
-import { DownloadOutlined, SearchOutlined } from '@ant-design/icons';
-import { AuthDelBtn, BaseBizTable, BaseTableUtils, clearForm, FaberTable, useDelete, useDeleteByQuery, useExport, useTableQueryParams } from '@fa/ui';
-import { Button, Form, Input, Space, Typography } from 'antd';
+import { SearchGrid } from '@features/fa-admin-pages/components';
+import { SearchOutlined } from '@ant-design/icons';
+import { AuthDelBtn, BaseBizTable, BaseTableUtils, clearForm, CompactSystemList, ExportExcelButton, type FaberTable, TableActionButton, useDelete, useDeleteByQuery, useTableQueryParams } from '@fa/ui';
+import { Button, Form, Input, Space } from 'antd';
 import { flowFormApi as api } from '@/services';
 import { Flow } from '@/types';
 import FlowFormConfigDrawer from './modal/FlowFormConfigDrawer';
@@ -8,6 +9,7 @@ import FlowFormModal from './modal/FlowFormModal';
 import FlowFormViewDataDrawer from './modal/FlowFormViewDataDrawer';
 
 const serviceName = '表单';
+const numericColumns = new Set(['id', 'sort']);
 const biz = 'flow_form';
 
 /**
@@ -20,76 +22,99 @@ export default function FlowFormList() {
           useTableQueryParams<Flow.FlowForm>(api.page, {}, serviceName)
 
   const [handleDelete] = useDelete<number>(api.remove, fetchPageList, serviceName)
-  const [exporting, fetchExportExcel] = useExport(api.exportExcel, queryParams)
-  const [_, deleteByQuery] = useDeleteByQuery(api.removeByQuery, queryParams, fetchPageList);
+  const [, deleteByQuery] = useDeleteByQuery(api.removeByQuery, queryParams, fetchPageList);
 
   /** 生成表格字段List */
   function genColumns() {
     const { sorter } = queryParams;
-    return [
+    const columns = [
       BaseTableUtils.genIdColumn('ID', 'id', 70, sorter),
       {
-        ...BaseTableUtils.genSimpleSorterColumn('所属分类', 'catagoryId', 150, sorter),
+        ...BaseTableUtils.genEllipsisSorterColumn('所属分类', 'catagoryId', 150, sorter),
         render: (_, record) => record.catagoryName || '未分类',
       },
-      BaseTableUtils.genSimpleSorterColumn('表单名称', 'name', 240, sorter),
+      BaseTableUtils.genEllipsisSorterColumn('表单名称', 'name', 240, sorter),
       BaseTableUtils.genEnumSorterColumn('状态', 'status', 100, sorter, dicts),
       ...BaseTableUtils.genUpdateColumns(sorter),
-      BaseTableUtils.genSimpleSorterColumn('编码', 'no', 120, sorter),
+      BaseTableUtils.genEllipsisSorterColumn('编码', 'no', 120, sorter),
       BaseTableUtils.genEnumSorterColumn('表单类型', 'type', 100, sorter, dicts),
       BaseTableUtils.genSimpleSorterColumn('排序', 'sort', 100, sorter),
-      BaseTableUtils.genSimpleSorterColumn('图标', 'icon', 100, sorter),
-      BaseTableUtils.genSimpleSorterColumn('表名', 'tableName', 150, sorter),
-      BaseTableUtils.genSimpleSorterColumn('备注', 'remark', 200, sorter),
+      BaseTableUtils.genEllipsisSorterColumn('图标', 'icon', 100, sorter),
+      BaseTableUtils.genEllipsisSorterColumn('表名', 'tableName', 150, sorter),
+      BaseTableUtils.genEllipsisSorterColumn('备注', 'remark', 200, sorter),
       ...BaseTableUtils.genCtrColumns(sorter),
       {
         title: '操作',
         dataIndex: 'menu',
         render: (_, r) => (
-          <Space>
+          <Space size={2}>
             {r.tableName && r.dataConfig?.main && <FlowFormViewDataDrawer item={r} />}
             <FlowFormConfigDrawer itemId={r.id} refresh={fetchPageList} />
-            <FlowFormModal editBtn title={`编辑${serviceName}信息`} record={r} fetchFinish={fetchPageList} />
-            <AuthDelBtn handleDelete={() => handleDelete(r.id)} />
+            <FlowFormModal title="编辑表单" record={r} fetchFinish={fetchPageList}>
+              <TableActionButton>编辑</TableActionButton>
+            </FlowFormModal>
+            <AuthDelBtn showIcon={false} handleDelete={() => handleDelete(r.id)} />
           </Space>
         ),
-        width: 300,
+        width: 140,
+        minWidth: 140,
         fixed: 'right',
         tcRequired: true,
         tcType: 'menu',
       },
     ] as FaberTable.ColumnsProp<Flow.FlowForm>[];
+    return columns.map((column) => {
+      if (typeof column.dataIndex !== 'string') return column;
+      if (numericColumns.has(column.dataIndex)) {
+        return { ...column, className: 'fa-system-list-number', align: 'right' as const };
+      }
+      if (column.dataIndex === 'crtTime' || column.dataIndex === 'updTime') {
+        return { ...column, className: 'fa-system-list-number', width: 184 };
+      }
+      return column;
+    });
   }
 
   return (
-    <div className="fa-full-content-p12 fa-flex-column fa-bg-white">
-      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12, position: 'relative', padding: 8 }}>
-        <div>
-          <div className="fa-h3">表单管理</div>
-          <Typography.Text type="secondary">创建表单信息后，依次配置数据库表、表单和列表</Typography.Text>
-        </div>
-        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
-          <Form form={form} layout="inline" onFinish={setFormValues} style={{ flexWrap: 'wrap', gap: 8 }}>
-            <Form.Item name="name" label="表单名称">
-              <Input placeholder="搜索表单名称" allowClear />
-            </Form.Item>
-            <Form.Item name="no" label="编码">
-              <Input placeholder="请输入编码" allowClear />
-            </Form.Item>
-
-            <Space wrap>
-              <Button htmlType="submit" loading={loading} icon={<SearchOutlined />}>查询</Button>
+    <CompactSystemList
+      title="表单管理"
+      query={
+        <SearchGrid
+          form={form}
+          onFinish={setFormValues}
+          btns={
+            <>
+              <Button type="primary" htmlType="submit" loading={loading} icon={<SearchOutlined />}>查询</Button>
               <Button onClick={() => clearForm(form)}>重置</Button>
-              <FlowFormModal addBtn title={`新增${serviceName}`} fetchFinish={fetchPageList} />
-              <Button loading={exporting} icon={<DownloadOutlined />} onClick={fetchExportExcel}>导出</Button>
-            </Space>
-          </Form>
-        </div>
-      </div>
-
+            </>
+          }
+          layout="inline"
+          labelCol={{}}
+          colon={false}
+          className="fa-system-list-query"
+          style={{ flex: '1 1 320px', minHeight: 0 }}
+        >
+          <Form.Item name="name" label="表单名称">
+            <Input placeholder="搜索表单名称" allowClear />
+          </Form.Item>
+          <Form.Item name="no" label="编码">
+            <Input placeholder="请输入编码" allowClear />
+          </Form.Item>
+        </SearchGrid>
+      }
+    >
       <BaseBizTable
         rowKey="id"
         biz={biz}
+        className="fa-system-list-table"
+        scrollbarPosition="bottom"
+        columnConfigInToolbar
+        topBtns={
+          <Space>
+            <ExportExcelButton exportApi={api.exportExcel} queryParams={queryParams} />
+            <FlowFormModal addBtn title="新增表单" fetchFinish={fetchPageList} />
+          </Space>
+        }
         columns={genColumns()}
         pagination={paginationProps}
         loading={loading}
@@ -102,6 +127,6 @@ export default function FlowFormList() {
         showDeleteByQuery
         onDeleteByQuery={deleteByQuery}
       />
-    </div>
+    </CompactSystemList>
   );
 }

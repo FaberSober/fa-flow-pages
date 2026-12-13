@@ -1,6 +1,5 @@
 import type { Flow } from '@/types';
-import { FileSearchOutlined } from '@ant-design/icons';
-import { FaFullContentModal, FaHref } from '@fa/ui';
+import { FaFullContentModal, TableActionButton } from '@fa/ui';
 import { useState } from 'react';
 import FlowFormDataTable from '../cube/data/FlowFormDataTable';
 import FormSimpleTable from '../../../view/form/simpleTable/FormSimpleTable';
@@ -20,21 +19,18 @@ export default function FlowFormViewDataDrawer({ item }: FlowFormViewDataDrawerP
   return (
     <span>
       <FaFullContentModal
-        triggerDom={<FaHref text="数据" icon={<FileSearchOutlined />} />}
+        triggerDom={<TableActionButton>数据</TableActionButton>}
         title="查询数据"
         open={open}
         onOpenChange={setOpen}
         showOk={false}
         showCancel={false}
       >
-        {open && (
-          <div className='fa-full-content-p12'>
-            {/* 流程类型表格 */}
-            {item.flowProcessId && <FlowFormDataTable flowForm={item} />}
-            {/* 普通类型表格 */}
-            {!item.flowProcessId && <FormSimpleTable flowForm={item} />}
-          </div>
-        )}
+        {open && (item.flowProcessId ? (
+          <FlowFormDataTable flowForm={item} />
+        ) : (
+          <FormSimpleTable flowForm={item} />
+        ))}
       </FaFullContentModal>
     </span>
   );

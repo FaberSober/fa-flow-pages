@@ -1,7 +1,7 @@
 import { flowFormApi } from '@/services';
 import { Flow } from '@/types';
-import { EditOutlined, EyeOutlined, SearchOutlined } from '@ant-design/icons';
-import { AuthDelBtn, BaseBizTable, BaseTableUtils, FaberTable, FaHref, useDelete, useTableQueryParams, useViewItemPro } from '@fa/ui';
+import { ReloadOutlined, SearchOutlined } from '@ant-design/icons';
+import { AuthDelBtn, BaseBizTable, BaseTableUtils, CompactSystemList, compactSystemColumns, type FaberTable, TableActionButton, useDelete, useTableQueryParams, useViewItemPro } from '@fa/ui';
 import { Button, Form, Input, Select, Space } from 'antd';
 import { each } from 'lodash';
 import { useMemo } from 'react';
@@ -71,19 +71,20 @@ export default function FormSimpleTable({ flowForm }: FormSimpleTableProps) {
         title: '操作',
         dataIndex: 'opr',
         render: (_, r) => (
-          <Space>
-            <FaHref text='查看' icon={<EyeOutlined />} onClick={() => {
+          <Space size={2}>
+            <TableActionButton onClick={() => {
               const index = tableValues.findIndex((item: any) => item.id === r.id);
               viewItem.show(r, index);
-            }} />
-            <FaHref text='编辑' icon={<EditOutlined />} onClick={() => {
+            }}>查看</TableActionButton>
+            <TableActionButton onClick={() => {
               const index = tableValues.findIndex((item: any) => item.id === r.id);
               editItem.show(r, index);
-            }} />
-            <AuthDelBtn handleDelete={() => handleDelete(r.id)} />
+            }}>编辑</TableActionButton>
+            <AuthDelBtn showIcon={false} handleDelete={() => handleDelete(r.id)} />
           </Space>
         ),
-        width: 180,
+        width: 132,
+        minWidth: 132,
         fixed: 'right',
         tcRequired: true,
         tcType: 'menu',
@@ -94,39 +95,39 @@ export default function FormSimpleTable({ flowForm }: FormSimpleTableProps) {
   }
 
   return (
-    <div className="fa-full-content fa-flex-column fa-content">
-      <div className="fa-flex-row-center fa-p8">
-        <div className="fa-h3">{flowForm.name}</div>
-        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
-          <Form form={form} initialValues={defaultQueryValues} layout="inline" onFinish={setFormValues}>
-            {flowForm.tableConfig?.query?.columns?.map(col => {
-              return (
-                <Form.Item name={col.field} label={col.label} key={col.field}>
-                  {col.queryType === 'date_range' ? <DateRangeInput /> : col.queryType === 'number_range' ? <NumericRangeInput /> : col.multiple || col.queryType === 'in'
-                    ? <Select mode="tags" options={queryFieldMap.get(col.field)?.options} tokenSeparators={[',', '，']}
-                        style={{ minWidth: 180 }} placeholder="选择或输入后按回车添加" allowClear />
-                    : <Input placeholder={`请输入${col.label}`} allowClear />}
-                </Form.Item>
-              )
-            })}
+    <CompactSystemList
+      title={flowForm.name}
+      query={
+        <Form form={form} initialValues={defaultQueryValues} layout="inline" colon={false} className="fa-system-list-query" onFinish={setFormValues}>
+          {flowForm.tableConfig?.query?.columns?.map(col => {
+            return (
+              <Form.Item name={col.field} label={col.label} key={col.field}>
+                {col.queryType === 'date_range' ? <DateRangeInput /> : col.queryType === 'number_range' ? <NumericRangeInput /> : col.multiple || col.queryType === 'in'
+                  ? <Select mode="tags" options={queryFieldMap.get(col.field)?.options} tokenSeparators={[',', '，']}
+                      style={{ minWidth: 180 }} placeholder="选择或输入后按回车添加" allowClear />
+                  : <Input placeholder={`请输入${col.label}`} allowClear />}
+              </Form.Item>
+            )
+          })}
 
-            <Space>
-              <Button htmlType="submit" loading={loading} icon={<SearchOutlined />}>查询</Button>
-              <Button onClick={() => { form.resetFields(); setFormValues(defaultQueryValues); }}>重置</Button>
-              <FormAdd flowForm={flowForm} onSuccess={fetchPageList} />
-              {/* <Button icon={<DownloadOutlined />}>导出</Button> */}
-            </Space>
-          </Form>
-        </div>
-      </div>
-
+          <Space>
+            <Button type="primary" htmlType="submit" loading={loading} icon={<SearchOutlined />}>查询</Button>
+            <Button icon={<ReloadOutlined />} onClick={() => { form.resetFields(); setFormValues(defaultQueryValues); }}>重置</Button>
+          </Space>
+        </Form>
+      }
+    >
       <BaseBizTable
         rowKey="id"
+        className="fa-system-list-table"
+        scrollbarPosition="bottom"
+        columnConfigInToolbar
+        topBtns={<FormAdd flowForm={flowForm} onSuccess={fetchPageList} />}
         size={flowForm.tableConfig?.table?.detail?.size ?? 'small'}
         bordered={flowForm.tableConfig?.table?.detail?.bordered ?? false}
         biz={flowForm.no}
-        columns={genColumns()}
-        pagination={paginationProps}
+        columns={compactSystemColumns(genColumns(), ['index'])}
+        pagination={{ ...paginationProps, size: 'small' }}
         loading={loading}
         dataSource={tableValues}
         onChange={handleTableChange}
@@ -155,6 +156,6 @@ export default function FormSimpleTable({ flowForm }: FormSimpleTableProps) {
         hasPrev={editItem.hasPrev}
         hasNext={editItem.hasNext}
       />
-    </div>
+    </CompactSystemList>
   );
 }
