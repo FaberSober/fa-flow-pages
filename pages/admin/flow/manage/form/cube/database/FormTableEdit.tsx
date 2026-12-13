@@ -1,3 +1,5 @@
+import { Icon as MdiIcon } from '@iconify/react/offline';
+import mdi from '@features/fa-admin-pages/components/icons/mdi-common.json';
 import { Flow } from '@features/fa-flow-pages/types';
 import { useEffect, useRef, useState } from 'react';
 import { BaseDrawer, Fa, FaFlexRestLayout, useApiLoading } from '@fa/ui';
@@ -147,7 +149,7 @@ export default function FormTableEdit() {
               className={clsx('fa-form-table-item', tableName === flowForm?.dataConfig?.main?.tableName && 'fa-form-table-item-active')}
               onClick={() => hasMainTable && handleSelTable(hasMainTable)}
             >
-              <div className="i-material-symbols:table fa-form-item-icon"/>
+              <MdiIcon icon={mdi['table']} className="fa-form-item-icon" aria-hidden="true" />
               <span>{flowForm?.dataConfig?.main?.tableName}</span>
             </div>
           )}
@@ -174,7 +176,7 @@ export default function FormTableEdit() {
                 className={clsx('fa-form-table-item', tableName === linkTable.tableName && 'fa-form-table-item-active')}
                 onClick={() => handleSelTable(linkTable.tableName)}
               >
-                <div className="i-material-symbols:table-rows fa-form-item-icon" />
+                <MdiIcon icon={mdi['table-row']} className="fa-form-item-icon" aria-hidden="true" />
                 <span>{linkTable.tableName}</span>
               </div>
             ))}

@@ -1,3 +1,5 @@
+import { Icon as MdiIcon } from '@iconify/react/offline';
+import mdi from '@features/fa-admin-pages/components/icons/mdi-common.json';
 import { Flow } from "@/types";
 
 /**
@@ -7,105 +9,99 @@ export const FaFormItems: Flow.FaFormItem[] = [
   {
     type: 'input',
     name: '输入框',
-    icon: <div className="i-streamline-sharp:input-box fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['form-textbox']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'inputnumber',
     name: '数字输入',
-    icon: <div className="i-fluent:keyboard-123-24-regular fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['numeric']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'textarea',
     name: '文本域',
-    icon: <div className="i-streamline-sharp:align-text-center fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['format-align-left']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'switch',
     name: '开关',
-    icon: <div className="i-material-symbols:toggle-on-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['toggle-switch-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'radio',
     name: '单选框',
-    icon: <div className="i-material-symbols:radio-button-checked fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['radiobox-marked']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'checkbox',
     name: '复选框',
-    icon: <div className="i-material-symbols:check-box-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['checkbox-marked-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'select',
     name: '下拉选择',
-    icon: <div className="i-tabler:select fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['form-dropdown']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'cascader',
     name: '级联选择',
-    icon: <div className="i-material-symbols:account-tree-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['file-tree']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'datepicker',
     name: '日期选择',
-    icon: <div className="i-streamline-sharp:calendar-mark fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['calendar-check-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'timepicker',
     name: '时间选择',
-    icon: <div className="i-fluent:clock-16-regular fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['clock-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'fileupload',
     name: '文件上传',
-    icon: <div className="i-material-symbols:drive-folder-upload-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['folder-upload-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'imageupload',
     name: '图片上传',
-    icon: <div className="i-material-symbols:image-arrow-up-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['image-plus-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'colorpicker',
     name: '颜色选择',
-    icon: <div className="i-material-symbols:palette-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['palette-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'rating',
     name: '评分',
-    icon: <div className="i-material-symbols:star-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['star-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'slider',
     name: '滑块',
-    icon: <div className="i-streamline-sharp:horizontal-slider-2 fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['tune-variant']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
   {
     type: 'richtext',
     name: '富文本',
-    icon: <div className="i-material-symbols:inbox-text-asterisk-outline-sharp fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['format-text']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'formitem'
   },
-  // {
-  //   type: 'link',
-  //   name: '链接',
-  //   icon: <div className="i-material-symbols:link fa-form-item-icon"/>,
-  //   group: 'formitem'
-  // },
 ]
 
 /**
@@ -115,13 +111,13 @@ export const FaFormItemsBiz: Flow.FaFormItem[] = [
   {
     type: 'biz_user_select',
     name: '用户选择',
-    icon: <div className="i-material-symbols:person fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['account']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'custom'
   },
     {
     type: 'biz_dept_select',
     name: '部门选择',
-    icon: <div className="i-material-symbols:article-person-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['office-building-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'custom'
   },
 ];
@@ -140,7 +136,7 @@ export const FaFormItemsHigh: Flow.FaFormItem[] = [
   {
     type: 'high_subtable',
     name: '设计子表',
-    icon: <div className="i-material-symbols:table fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['table']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'container'
   },
 ];
@@ -153,25 +149,25 @@ export const FaFormItemsDecorator: Flow.FaFormItem[] = [
   {
     type: 'deco_text',
     name: '文本',
-    icon: <div className="i-material-symbols:text-snippet-outline-rounded fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['text-box-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'decorator'
   },
   {
     type: 'deco_href',
     name: '超链接',
-    icon: <div className="i-material-symbols:link fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['link-variant']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'decorator'
   },
   {
     type: 'deco_hr',
     name: '分隔线',
-    icon: <div className="i-material-symbols:horizontal-rule fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['minus']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'decorator'
   },
   {
     type: 'deco_alert',
     name: '提示信息',
-    icon: <div className="i-material-symbols:info-outline fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['information-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'decorator'
   },
 ];
@@ -185,7 +181,7 @@ export const FaFormItemsContainer: Flow.FaFormItem[] = [
   {
     type: 'container_row',
     name: '行容器',
-    icon: <div className="i-material-symbols:person fa-form-item-icon"/>,
+    icon: <MdiIcon icon={mdi['view-column-outline']} className="fa-form-item-icon" aria-hidden="true" />,
     group: 'container'
   },
 ];
