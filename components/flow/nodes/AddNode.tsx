@@ -2,7 +2,9 @@ import { type ReactNode, useState } from 'react';
 import { Flw, FlwEnums } from "@features/fa-flow-pages/types";
 import { Button, Modal, Popover } from 'antd';
 import { CheckCircleOutlined, ClockCircleOutlined, CloseCircleOutlined, PlusOutlined, StopOutlined } from "@ant-design/icons";
-import { FaIcon, FaIconBranch, FaIconInclusive, FaIconRoute, FaIconSend, FaIconSlider, FaIconSubFlow, FaIconTrigger } from "@fa/icons";
+import { Icon as MdiIcon } from '@iconify/react/offline';
+import mdi from '@features/fa-admin-pages/components/icons/mdi-common.json';
+import { FaIconBranch, FaIconInclusive, FaIconRoute, FaIconSend, FaIconSlider, FaIconSubFlow, FaIconTrigger } from "../icons";
 import { findNodeByKey, getNodeKey } from "@features/fa-flow-pages/components/flow/utils";
 import { countDownstreamNodes } from '../nodeLookup';
 import { useWorkFlowStore, useWorkFlowStoreApi } from "@features/fa-flow-pages/components/flow/stores/useWorkFlowStore";
@@ -12,7 +14,7 @@ const NodeSetType = FlwEnums.NodeSetType
 
 const nodeGroups: { title: string; items: { type: FlwEnums.NodeType; label: string; description: string; icon: ReactNode }[] }[] = [
   { title: '审批', items: [
-    { type: NodeType.approval, label: '审批节点', description: '由指定人员处理', icon: <FaIcon icon="fa-solid fa-stamp" /> },
+    { type: NodeType.approval, label: '审批节点', description: '由指定人员处理', icon: <MdiIcon icon={mdi["stamper"]} fontSize={18} /> },
     { type: NodeType.cc, label: '抄送节点', description: '通知相关人员', icon: <FaIconSend /> },
   ] },
   { title: '分支', items: [
