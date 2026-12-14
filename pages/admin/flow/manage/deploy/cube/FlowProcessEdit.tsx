@@ -392,6 +392,7 @@ export default function FlowProcessEdit({ item, onSuccess, onDefinitionSaved, on
                       <Splitter.Panel>
                         <div className="fa-full fa-relative">
                           <FaWorkFlow
+                            allowSteps={embedded}
                             flowProcess={data}
                             readOnly={viewOnly}
                             processModel={editorModel.model as unknown as Flw.ProcessModel}
@@ -408,7 +409,7 @@ export default function FlowProcessEdit({ item, onSuccess, onDefinitionSaved, on
                       <Splitter.Panel defaultSize={520} min={320} max="45%" collapsible>
                         <div className="fa-full fa-flex-column fa-p12 fa-flow-node-config-panel">
                           <div className="fa-h3 fa-mb12 fa-flow-node-config-title">节点配置</div>
-                          <NodeConfigPanel validationIssue={validationIssue} onCancelLocate={() => setValidationIssue(undefined)} />
+                          <NodeConfigPanel emptyText={embedded ? "选择流程节点进行配置" : undefined} validationIssue={validationIssue} onCancelLocate={() => setValidationIssue(undefined)} />
                         </div>
                       </Splitter.Panel>
                     </Splitter>

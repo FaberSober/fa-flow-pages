@@ -1,0 +1,161 @@
+.flow-step-condition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 8px;
+  width: min(384px, 100vw - 52px);
+
+  .flow-condition-preview {
+    grid-column: 1 / -1;
+    padding: 8px 10px;
+    background: var(--fa-bg-color1);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    strong { color: var(--fa-color-info-emphasis); }
+  }
+
+  .flow-condition-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    border-top: 1px solid var(--fa-border-color);
+    padding-top: 10px;
+    .ant-btn-dangerous { margin-right: auto; }
+  }
+}
+
+.flow-step-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--fa-text-color);
+  background: var(--fa-bg-color);
+
+  .flow-step-toolbar, .flow-step-add, .flow-step-actions, .flow-step-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .flow-step-toolbar, .flow-path-preview {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--fa-border-color);
+  }
+
+  .flow-step-toolbar > span, small, .flow-step-grip {
+    color: var(--fa-text-color2);
+    font-size: 12px;
+  }
+
+  .flow-step-list {
+    flex: 1;
+    overflow: auto;
+  }
+
+  .flow-step-slot { position: relative; }
+
+  .flow-step-target {
+    position: absolute;
+    inset-inline: 2px;
+    z-index: 3;
+    &[data-direction="down"] { border-bottom: 3px solid var(--primary-color); }
+    &[data-direction="up"] { border-top: 3px solid var(--primary-color); }
+    pointer-events: none;
+    border: 1px dashed var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  }
+
+  .flow-step-row {
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    position: relative;
+    padding: 6px 12px 6px 26px;
+    border-bottom: 1px solid var(--fa-border-color);
+    &:hover { background: var(--fa-bg-color1); }
+    &[data-selected="true"] {
+      background: color-mix(in srgb, var(--primary-color) 9%, transparent);
+      box-shadow: inset 2px 0 var(--primary-color);
+    }
+  }
+
+  .flow-step-row[data-dragging="true"] {
+    z-index: 2;
+    background: color-mix(in srgb, var(--primary-color) 12%, var(--fa-bg-color));
+    box-shadow: inset 0 0 0 1px var(--primary-color), var(--fa-box-shadow);
+    cursor: grabbing;
+    .flow-step-grip { cursor: grabbing; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow-step-row { transition: none !important; }
+  }
+
+  .flow-step-grip {
+    touch-action: none;
+    position: absolute;
+    left: 4px;
+    padding: 6px 2px;
+    border: none;
+    background: transparent;
+    cursor: grab;
+  }
+
+  .flow-step-select {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex: 1 1 180px;
+    gap: 10px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    padding: 8px 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    > span {
+      flex: none;
+      width: 22px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 50%;
+      color: var(--primary-color);
+      background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    }
+    strong, small { overflow-wrap: anywhere; }
+  }
+
+  @media (hover: hover) {
+    .flow-step-row:not(:hover):not(:has(:focus-visible)) .flow-step-actions button:not([data-condition-summary="true"]) {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .flow-step-actions {
+    margin-left: auto;
+    min-width: 0;
+    gap: 2px;
+    button { max-width: 100%; }
+    button > span:not(.ant-btn-icon) { white-space: normal; overflow-wrap: anywhere; }
+    button:first-child { height: auto; }
+  }
+
+  .flow-step-add { padding: 12px 26px; }
+  .flow-path-preview {
+    background: var(--fa-bg-color1);
+    label { display: flex; align-items: center; margin-top: 8px; gap: 10px; }
+    input { width: 140px; }
+  }
+  .flow-step-path {
+    margin-top: 10px;
+    .ant-tag { margin: 0; }
+    .ant-tag + .ant-tag::before { content: '→ '; }
+  }
+}

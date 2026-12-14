@@ -4,6 +4,7 @@ import { Button, Space, Tag, theme } from 'antd';
 import clsx from 'clsx';
 import { type CSSProperties, useContext, useLayoutEffect, useState } from 'react';
 import './index.scss';
+import StepFlowEditor from './steps/StepFlowEditor';
 import NodeWrap from './NodeWrap';
 import { WorkFlowHistoryButtons, WorkFlowHistoryScope } from './WorkFlowHistory';
 import { useWorkFlowStore, WorkFlowProvider } from './stores/useWorkFlowStore';
@@ -25,6 +26,7 @@ export interface FaWorkFlowProps {
   showLegends?: boolean;
   /** 是否只读 */
   readOnly?: boolean;
+  allowSteps?: boolean;
   validationIssue?: ProcessModelIssue;
 }
 
@@ -41,7 +43,7 @@ export default function FaWorkFlow(props: FaWorkFlowProps) {
   );
 }
 
-function WorkFlowContent({ flowProcess, processModel, onChange, renderNodes, showLegends, readOnly = false, validationIssue }: FaWorkFlowProps) {
+function WorkFlowContent({ allowSteps, flowProcess, processModel, onChange, renderNodes, showLegends, readOnly = false, validationIssue }: FaWorkFlowProps) {
   const { themeDark } = useContext(ThemeLayoutContext);
   const { token } = theme.useToken();
   // 从 Store 中获取设置方法和流程数据
@@ -92,8 +94,7 @@ function WorkFlowContent({ flowProcess, processModel, onChange, renderNodes, sho
     }
   }, [onChange, setExternalOnChange]);
 
-  return (
-    <WorkFlowHistoryScope>
+  const canvas = (
       <ZoomPanEditor
         focusRequest={focusRequest}
         getMinimapShapes={getFlowMinimapShapes}
@@ -148,6 +149,10 @@ function WorkFlowContent({ flowProcess, processModel, onChange, renderNodes, sho
           </div>
         </div>
       </ZoomPanEditor>
+  );
+  return (
+    <WorkFlowHistoryScope>
+      {allowSteps && !readOnly ? <StepFlowEditor canvas={canvas} issue={validationIssue} /> : canvas}
     </WorkFlowHistoryScope>
-  )
+  );
 }

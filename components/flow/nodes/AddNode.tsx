@@ -6,11 +6,11 @@ import { Icon as MdiIcon } from '@iconify/react/offline';
 import mdi from '@features/fa-admin-pages/components/icons/mdi-common.json';
 import { FaIconBranch, FaIconInclusive, FaIconRoute, FaIconSend, FaIconSlider, FaIconSubFlow, FaIconTrigger } from "../icons";
 import { findNodeByKey, getNodeKey } from "@features/fa-flow-pages/components/flow/utils";
+import { createFlowNode } from '../createFlowNode';
 import { countDownstreamNodes } from '../nodeLookup';
 import { useWorkFlowStore, useWorkFlowStoreApi } from "@features/fa-flow-pages/components/flow/stores/useWorkFlowStore";
 
 const NodeType = FlwEnums.NodeType
-const NodeSetType = FlwEnums.NodeSetType
 
 const nodeGroups: { title: string; items: { type: FlwEnums.NodeType; label: string; description: string; icon: ReactNode }[] }[] = [
   { title: '审批', items: [
@@ -63,69 +63,11 @@ export default function AddNode({parentNode}: AddNodeProps) {
     }
     let node: Flw.Node;
     switch (type) {
-      case NodeType.approval: {
-        node = {
-          nodeName: "审核",
-          nodeKey: getNodeKey(),
-          type: NodeType.approval,			//节点类型
-          setType: NodeSetType.specifyMembers,			//审核人类型 1，选择成员 3，选择角色
-          nodeAssigneeList: [],	//审核人员，根据 setType 确定成员还是角色
-          examineLevel: 1,	//指定主管层级
-          directorLevel: 1,	//自定义连续主管审批层级
-          selectMode: 1,		//发起人自选类型
-          termAuto: false,	//审批期限超时自动审批
-          term: 0,			//审批期限
-          termMode: 1,		//审批期限超时后执行类型
-          examineMode: 1,		//多人审批时审批方式
-          groupStrategy: 0,		//角色、部门审批策略
-          passWeight: 50,		//票签通过比例
-          directorMode: 0,	//连续主管审批方式
-          remind: false,		//审批提醒
-          approveSelf: 1,		//审批人与提交人为同一人时自动跳过
-          rejectStrategy: 2,	//驳回到上一节点
-          rejectStart: 1,		//驳回后继续往下执行
-          childNode: currentParent.childNode,
-          extendConfig: {
-            btnSubmitValid: true,
-          },
-        };
-      } break
-      case NodeType.cc: {
-        node = {
-          nodeName: "抄送人",
-          nodeKey: getNodeKey(),
-          type: NodeType.cc,
-          userSelectFlag: true,
-          nodeAssigneeList: [],
-          childNode: currentParent.childNode,
-          extendConfig: {},
-        };
-      } break
-      case NodeType.conditionBranch: {
-        node = {
-          nodeName: "条件路由",
-          nodeKey: getNodeKey(),
-          type: NodeType.conditionBranch,
-          conditionNodes: [
-            {
-              nodeName: "条件1",
-              nodeKey: getNodeKey(),
-              type: NodeType.conditionNode,
-              priorityLevel: 1,
-              conditionList: [],
-            },
-            {
-              nodeName: "默认分支",
-              nodeKey: getNodeKey(),
-              type: NodeType.conditionNode,
-              priorityLevel: 2,
-              conditionList: [],
-            }
-          ],
-          childNode: currentParent.childNode,
-          extendConfig: {},
-        }
-      } break
+      case NodeType.approval:
+      case NodeType.cc:
+      case NodeType.conditionBranch:
+        node = createFlowNode(type, currentParent.childNode);
+        break;
       case NodeType.parallelBranch: {
         node = {
           nodeName: "并行分支",

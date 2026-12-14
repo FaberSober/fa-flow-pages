@@ -130,7 +130,7 @@ function renderNodeConfig({ node, parentNode, branchKind }: NodeLookupContext, i
   }
 }
 
-export default function NodeConfigPanel({ validationIssue, onCancelLocate }: { validationIssue?: ProcessModelIssue; onCancelLocate?: () => void }) {
+export default function NodeConfigPanel({ validationIssue, onCancelLocate, emptyText }: { emptyText?: string; validationIssue?: ProcessModelIssue; onCancelLocate?: () => void }) {
   const revision = useWorkFlowStore(state => state.modelRevision);
   const panelRef = useRef<HTMLDivElement>(null);
   const selectedNodeKey = useWorkFlowStore(state => state.selectedNodeKey);
@@ -167,7 +167,7 @@ export default function NodeConfigPanel({ validationIssue, onCancelLocate }: { v
   }, [activeIssue]);
 
   if (!nodeContext) {
-    return <div className="fa-flex-1 fa-flex-center"><Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="选择画布节点，或点击连线上的 + 添加节点" /></div>;
+    return <div className="fa-flex-1 fa-flex-center"><Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={emptyText ?? "选择画布节点，或点击连线上的 + 添加节点"} /></div>;
   }
   const { node } = nodeContext;
   const hasTabs = node.type === FlwEnums.NodeType.major || node.type === FlwEnums.NodeType.approval;
@@ -178,7 +178,7 @@ export default function NodeConfigPanel({ validationIssue, onCancelLocate }: { v
   return (
     <div ref={panelRef} className="fa-flex-1 fa-flex-column" style={{ minWidth: 0, minHeight: 0 }}>
       <div className="fa-flow-config-header">
-        <div className="fa-flow-config-type"><Tag color="processing">{typeName || '节点配置'}</Tag><span>{readOnly ? '只读查看' : '修改会实时应用到画布'}</span></div>
+        <div className="fa-flow-config-type"><Tag color="processing">{typeName || '节点配置'}</Tag><span>{readOnly ? '只读查看' : '修改会实时应用到流程'}</span></div>
         <label htmlFor="flow-node-name">节点名称</label>
         <Input
           id="flow-node-name"
