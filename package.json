@@ -3,6 +3,15 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "faAdmin": {
+    "order": 50,
+    "mounts": {
+      "appExtra": {
+        "from": "./components",
+        "import": "FlowTaskWebsocketProcessor"
+      }
+    }
+  },
   "dependencies": {
     "clsx": "2.1.1",
     "immer": "11.2.14",
